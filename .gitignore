@@ -8,3 +8,4 @@ dbt_internal_packages/
 .user.yml
 .DS_Store
 artifacts/
+__pycache__/
