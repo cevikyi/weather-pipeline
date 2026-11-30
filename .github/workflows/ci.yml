@@ -28,5 +28,8 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: pip install -r requirements.txt
+
+      - name: pytest
+        run: pytest                                    # test_*.py dosyalarını bul, çalıştır
       - name: dbt build
         run: dbt build --target ci                     # dbt_ci'ye kur + testleri çalıştır
