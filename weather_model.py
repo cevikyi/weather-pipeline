@@ -64,5 +64,14 @@ class WeatherModel():
 
 
 
-
+def build_prediction(paket, df, metadata):
+    last = make_features(df).tail(1)                                      # özellikleri üret, son satırı al
+    last_date = last["weather_date"].iloc[0]        # o satırın tarihi
+    return pd.DataFrame({
+        "prediction_date": (last_date + pd.Timedelta(days=1)).date(),            # tahmin edilen gün
+        "predicted_temp_max": float(paket.predict(last)),                  # modelin tahmini
+        "model_name": metadata["model"],
+        "trained_at": [pd.Timestamp(metadata["trained_at"])],
+        "predicted_at": [pd.Timestamp.now(tz="UTC")],
+    })
 

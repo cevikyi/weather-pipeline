@@ -53,10 +53,10 @@ def select_model(development):
     return best_name, models[best_name]
 
 
-def evaluate(model, development, final_test):
-    model.fit(development)
+def evaluate(paket, development, final_test):
+    paket.fit(development)
     return {
-    "model_mae": mean_absolute_error(final_test["target"], model.predict(final_test[FEATURES])),
+    "model_mae": mean_absolute_error(final_test["target"], paket.predict(final_test[FEATURES])),
     "baseline_mae": mean_absolute_error(final_test["target"], final_test["temp_max"])
     }
 
@@ -69,14 +69,14 @@ def main():
     development, final_test = rows.iloc[:-TEST_DAYS], rows.iloc[-TEST_DAYS:]
 
     name, estimator = select_model(development) ## find best model
-    model = WeatherModel(estimator) ## train model
-    metrics = evaluate(model, development, final_test)
+    paket = WeatherModel(estimator) ## train model
+    metrics = evaluate(paket, development, final_test)
     print(name, metrics)
     if metrics["model_mae"] >= metrics["baseline_mae"]:
         sys.exit("Model baseline'ı geçemedi, kaydedilmedi.")
 
-    model.fit(rows)     # bütün veriyle yeniden eğit
-    model.save(OUT_DIR, {
+    paket.fit(rows)     # bütün veriyle yeniden eğit
+    paket.save(OUT_DIR, {
         "model": name,
         "trained_at": datetime.now(timezone.utc).isoformat(),
         "trained_until": str(rows["weather_date"].max().date()),
